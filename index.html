@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Suhasini Cherukuri — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Fira+Code:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#1A1A18;--muted:#6B6B66;--border:rgba(26,26,24,0.1);
+  --accent:#2D5F3F;--accent-light:#EBF2EC;
+  --blue:#1B3F6E;--blue-light:#E8EFF8;
+  --amber:#7A4F1D;--amber-light:#F5EDE0;
+  --purple:#4A3080;--purple-light:#EEEAF8;
+  /* Section colours */
+  --s-hero:#0D1117;
+  --s-skills:#F0F4F8;
+  --s-experience:#1A2332;
+  --s-projects:#F7F4EF;
+  --s-finds:#0F2318;
+  --s-education:#EEF2FF;
+  --s-certs:#1A1A2E;
+  --s-contact:#0D1117;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);font-size:16px;line-height:1.6;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 4rem;background:rgba(13,17,23,0.7);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.07);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:20px;color:#F7F4EF;text-decoration:none;}
+.nav-links{display:flex;gap:1.75rem;list-style:none;}
+.nav-links a{font-size:12.5px;color:rgba(247,244,239,0.6);text-decoration:none;transition:color 0.2s;letter-spacing:0.02em;}
+.nav-links a:hover{color:#F7F4EF;}
+
+/* ===================== HERO ===================== */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:flex-start;justify-content:center;
+  padding:0 8%;position:relative;overflow:hidden;
+  background-image:url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1600&q=80');
+  background-size:cover;background-position:center;background-attachment:fixed;
+}
+#hero::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,rgba(5,5,4,0.88) 0%,rgba(8,24,16,0.75) 55%,rgba(5,5,4,0.55) 100%);z-index:0;}
+.hero-content{position:relative;z-index:1;max-width:760px;}
+.hero-top{display:flex;align-items:center;gap:2rem;margin-bottom:1.5rem;}
+.hero-photo{width:100px;height:100px;border-radius:50%;background:rgba(247,244,239,0.1);border:2px solid rgba(247,244,239,0.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.hero-photo-initials{font-family:'Playfair Display',serif;font-size:36px;color:rgba(247,244,239,0.65);}
+.hero-name-block{}
+.hero-eyebrow{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5DAA7A;font-weight:500;margin-bottom:0.5rem;}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(40px,5.5vw,72px);line-height:1.02;color:#F7F4EF;margin-bottom:0;}
+.hero-name em{font-style:italic;color:#5DAA7A;}
+.hero-role{font-family:'Fira Code',monospace;font-size:13px;color:rgba(93,170,122,0.85);margin-bottom:1.5rem;letter-spacing:0.03em;}
+.hero-bio{font-size:15px;color:rgba(247,244,239,0.62);max-width:520px;line-height:1.85;margin-bottom:2.25rem;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{display:inline-block;padding:12px 26px;font-size:13px;font-weight:500;border-radius:4px;text-decoration:none;transition:all 0.2s;font-family:inherit;}
+.btn-light{background:#F7F4EF;color:#0D1117;}
+.btn-light:hover{background:#dedad5;}
+.btn-ghost{background:transparent;color:#F7F4EF;border:1px solid rgba(247,244,239,0.3);}
+.btn-ghost:hover{background:rgba(247,244,239,0.08);}
+
+/* ===================== SHARED ===================== */
+section{padding:5.5rem 4rem;}
+.section-header{margin-bottom:3rem;}
+.section-eyebrow{font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;margin-bottom:0.6rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,42px);}
+
+/* subtle symbol watermark — very faint */
+.sym{position:relative;overflow:hidden;}
+.sym::before{
+  content:'< / > { } # => ( ) [ ] * & != == async def class return import';
+  position:absolute;inset:0;
+  font-family:'Fira Code',monospace;font-size:17px;
+  word-spacing:2rem;letter-spacing:0.7rem;line-height:4.2rem;
+  overflow:hidden;pointer-events:none;z-index:0;
+  white-space:pre-wrap;padding:2rem;word-break:break-all;
+}
+.sym>*{position:relative;z-index:1;}
+
+/* ===================== SKILLS — light blue-grey ===================== */
+#skills{background:var(--s-skills);}
+#skills .section-eyebrow{color:var(--accent);}
+#skills .section-title{color:var(--ink);}
+#skills.sym::before{color:rgba(27,63,110,0.045);}
+.skills-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.25rem;}
+.skill-group{padding:1.25rem 1.5rem;border:1px solid rgba(26,26,24,0.09);border-radius:10px;background:white;}
+.skill-group-title{font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem;font-weight:500;}
+.skill-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.skill-pill{font-size:12px;padding:4px 11px;border-radius:99px;background:var(--s-skills);border:1px solid rgba(26,26,24,0.1);color:var(--ink);}
+
+/* ===================== EXPERIENCE — deep navy ===================== */
+#experience{background:var(--s-experience);}
+#experience .section-eyebrow{color:#5DAA7A;}
+#experience .section-title{color:#F7F4EF;}
+#experience.sym::before{color:rgba(93,170,122,0.04);}
+.exp-timeline{position:relative;padding-left:2rem;max-width:680px;}
+.exp-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(247,244,239,0.12);}
+.exp-item{position:relative;margin-bottom:2.75rem;padding-left:1.5rem;}
+.exp-dot{position:absolute;left:-2rem;width:10px;height:10px;border-radius:50%;background:#5DAA7A;border:2px solid #1A2332;top:6px;transform:translateX(-4px);}
+.exp-year{font-size:11px;color:rgba(247,244,239,0.4);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:3px;}
+.exp-role{font-family:'Playfair Display',serif;font-size:19px;color:#F7F4EF;margin-bottom:2px;}
+.exp-company{font-size:13px;color:#5DAA7A;margin-bottom:0.65rem;font-weight:500;}
+.exp-desc{font-size:14px;color:rgba(247,244,239,0.58);line-height:1.75;}
+
+/* ===================== PROJECTS — warm cream ===================== */
+#projects{background:var(--s-projects);}
+#projects .section-eyebrow{color:var(--accent);}
+#projects .section-title{color:var(--ink);}
+#projects.sym::before{color:rgba(45,95,63,0.045);}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.25rem;}
+.project-card{background:white;border:1px solid rgba(26,26,24,0.09);border-radius:14px;padding:1.5rem;transition:transform 0.2s,box-shadow 0.2s;}
+.project-card:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(26,26,24,0.09);}
+.project-type{display:inline-block;font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px;margin-bottom:0.8rem;}
+.type-ml{background:var(--purple-light);color:var(--purple);}
+.type-backend{background:var(--accent-light);color:var(--accent);}
+.type-mobile{background:var(--blue-light);color:var(--blue);}
+.type-cv{background:var(--amber-light);color:var(--amber);}
+.project-title{font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:0.5rem;}
+.project-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:0.7rem;}
+.project-methods{font-size:11px;color:rgba(107,107,102,0.7);font-style:italic;margin-bottom:0.7rem;}
+.project-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--accent);text-decoration:none;font-weight:500;}
+.project-link:hover{text-decoration:underline;}
+.no-link{font-size:12px;color:rgba(26,26,24,0.28);font-style:italic;}
+
+/* ===================== TECH DISCOVERIES — deep green ===================== */
+#finds{background:var(--s-finds);}
+#finds .section-eyebrow{color:rgba(93,170,122,0.7);}
+#finds .section-title{color:#F7F4EF;}
+#finds.sym::before{color:rgba(93,170,122,0.035);}
+.finds-intro{font-size:14px;color:rgba(247,244,239,0.5);margin-bottom:2rem;max-width:580px;line-height:1.75;}
+.finds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.25rem;}
+.find-card{background:rgba(247,244,239,0.04);border:1px solid rgba(93,170,122,0.15);border-left:3px solid #5DAA7A;border-radius:10px;padding:1.4rem;transition:transform 0.2s;}
+.find-card:hover{transform:translateY(-3px);}
+.find-meta{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.find-date{font-size:11px;color:rgba(247,244,239,0.38);}
+.find-tag{font-size:10px;font-weight:500;padding:3px 10px;border-radius:99px;}
+.tag-ai{background:rgba(74,48,128,0.35);color:#C4B5FD;}
+.tag-tools{background:rgba(27,63,110,0.35);color:#93C5FD;}
+.tag-backend{background:rgba(45,95,63,0.35);color:#6EE7B7;}
+.tag-devops{background:rgba(122,79,29,0.35);color:#FCD34D;}
+.tag-db{background:rgba(120,30,30,0.35);color:#FCA5A5;}
+.find-title{font-size:14.5px;font-weight:500;color:#F7F4EF;margin-bottom:6px;}
+.find-desc{font-size:13px;color:rgba(247,244,239,0.52);line-height:1.65;}
+.find-source{font-size:11px;color:#5DAA7A;margin-top:10px;font-style:italic;opacity:0.8;}
+
+/* ===================== EDUCATION — soft lavender ===================== */
+#education{background:var(--s-education);}
+#education .section-eyebrow{color:var(--purple);}
+#education .section-title{color:var(--ink);}
+#education.sym::before{color:rgba(74,48,128,0.04);}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.25rem;}
+.edu-card{background:white;border:1px solid rgba(74,48,128,0.12);border-radius:12px;padding:1.75rem;}
+.edu-year{font-size:11px;color:var(--purple);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.65rem;opacity:0.6;}
+.edu-degree{font-family:'Playfair Display',serif;font-size:17px;color:var(--ink);margin-bottom:4px;}
+.edu-school{font-size:13px;color:var(--purple);margin-bottom:0.4rem;font-weight:500;}
+.edu-detail{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* ===================== CERTIFICATIONS — dark purple ===================== */
+#certifications{background:var(--s-certs);}
+#certifications .section-eyebrow{color:rgba(196,181,253,0.7);}
+#certifications .section-title{color:#F7F4EF;}
+#certifications.sym::before{color:rgba(196,181,253,0.04);}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;}
+.cert-card{background:rgba(247,244,239,0.05);border:1px solid rgba(196,181,253,0.12);border-radius:12px;padding:1.25rem 1.5rem;display:flex;gap:12px;align-items:flex-start;}
+.cert-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;flex-shrink:0;}
+.cert-icon.nptel{background:rgba(45,95,63,0.3);color:#6EE7B7;}
+.cert-icon.istqb{background:rgba(27,63,110,0.3);color:#93C5FD;}
+.cert-icon.udemy{background:rgba(122,79,29,0.3);color:#FCD34D;}
+.cert-name{font-size:13px;font-weight:500;color:#F7F4EF;margin-bottom:2px;}
+.cert-org{font-size:12px;color:rgba(247,244,239,0.45);}
+
+/* ===================== CONTACT — same as hero ===================== */
+#contact{background:var(--s-contact);text-align:center;padding:6rem 4rem;}
+.contact-inner{max-width:520px;margin:0 auto;}
+.contact-headline{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,54px);color:#F7F4EF;line-height:1.1;margin-bottom:1.25rem;}
+.contact-headline em{font-style:italic;color:#5DAA7A;}
+.contact-sub{font-size:15px;color:rgba(247,244,239,0.45);margin-bottom:2.25rem;line-height:1.75;}
+.contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.contact-link{display:inline-flex;align-items:center;padding:12px 24px;border-radius:4px;font-size:13px;font-weight:500;text-decoration:none;border:1px solid rgba(247,244,239,0.15);color:#F7F4EF;transition:all 0.2s;}
+.contact-link:hover{background:rgba(247,244,239,0.07);}
+.contact-link-primary{background:#F7F4EF;color:#0D1117;border-color:#F7F4EF;}
+.contact-link-primary:hover{opacity:0.9;}
+
+footer{background:#080B10;border-top:1px solid rgba(247,244,239,0.06);color:rgba(247,244,239,0.22);text-align:center;padding:1.25rem 4rem;font-size:12px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.fu{opacity:0;animation:fadeUp 0.65s ease forwards;}
+.d1{animation-delay:0.08s;}.d2{animation-delay:0.18s;}.d3{animation-delay:0.3s;}.d4{animation-delay:0.42s;}.d5{animation-delay:0.54s;}
+@media(max-width:768px){nav{padding:1rem 1.5rem;}.nav-links{gap:1rem;}#hero{padding:6rem 1.5rem 4rem;background-attachment:scroll;}section{padding:4rem 1.5rem;}#contact{padding:4rem 1.5rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">SC.</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#finds">Discoveries</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-top fu">
+      <div class="hero-photo">
+        <img src="photo.jpg"/>
+      </div>
+      <div class="hero-name-block">
+        <p class="hero-eyebrow">Open to graduate roles in New Zealand</p>
+        <h1 class="hero-name">Suhasini<br><em>Cherukuri</em></h1>
+      </div>
+    </div>
+    <p class="hero-role fu d1">&gt; Graduate Developer &nbsp;|&nbsp; Backend &nbsp;·&nbsp; AI/ML &nbsp;·&nbsp; Cloud</p>
+    <p class="hero-bio fu d2">Hands-on experience in cloud engineering at Microsoft, software development at Qualizeal, and multiple AI/ML projects. Currently completing a Master's in Computer Science at Victoria University of Wellington.</p>
+    <div class="hero-actions fu d3">
+      <a href="#projects" class="btn btn-light">View my work</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      <a href="https://github.com/ChSuhasini" target="_blank" class="btn btn-ghost">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS — light blue-grey -->
+<section id="skills" class="sym">
+  <div class="section-header">
+    <p class="section-eyebrow">What I work with</p>
+    <h2 class="section-title">Skills & Technologies</h2>
+  </div>
+  <div class="skills-container">
+    <div class="skill-group">
+      <p class="skill-group-title">Languages</p>
+      <div class="skill-pills"><span class="skill-pill">Python</span><span class="skill-pill">Java</span><span class="skill-pill">C#</span><span class="skill-pill">SQL</span></div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Backend & APIs</p>
+      <div class="skill-pills"><span class="skill-pill">FastAPI</span><span class="skill-pill">REST APIs</span><span class="skill-pill">PostgreSQL</span></div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">AI & Machine Learning</p>
+      <div class="skill-pills"><span class="skill-pill">TensorFlow</span><span class="skill-pill">Scikit-learn</span><span class="skill-pill">OpenCV</span><span class="skill-pill">Pandas</span><span class="skill-pill">NumPy</span></div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Cloud & DevOps</p>
+      <div class="skill-pills"><span class="skill-pill">Microsoft Azure</span><span class="skill-pill">Git</span><span class="skill-pill">GitHub</span></div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Testing & Agile</p>
+      <div class="skill-pills"><span class="skill-pill">Selenium</span><span class="skill-pill">Test Automation</span><span class="skill-pill">Agile/Scrum</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE — deep navy -->
+<section id="experience" class="sym">
+  <div class="section-header">
+    <p class="section-eyebrow">Where I've worked</p>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <p class="exp-year">Aug 2025 – Present</p>
+      <h3 class="exp-role">Customer Service Representative</h3>
+      <p class="exp-company">NZ Artisan, Wellington · Part-time</p>
+      <p class="exp-desc">Delivering customer service in a fast-paced NZ retail environment while managing full-time master's study — building strong communication, adaptability, and time management skills.</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <p class="exp-year">Sept 2024 – June 2025</p>
+      <h3 class="exp-role">Software Developer</h3>
+      <p class="exp-company">Qualizeal, India</p>
+      <p class="exp-desc">Contributed to an internal AI-based software tool using Python in an agile team. Built Selenium-based test automation workflows in Java and participated in sprints, code reviews, and stakeholder requirement gathering.</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <p class="exp-year">April 2023 – June 2023</p>
+      <h3 class="exp-role">Cloud Backup Engineer Intern</h3>
+      <p class="exp-company">Microsoft, India</p>
+      <p class="exp-desc">Configured Microsoft Azure Recovery Service agents using Python and C# to automate enterprise cloud backup workflows. Implemented an OTP-based verification system for secure file modification.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS — warm cream -->
+<section id="projects" class="sym">
+  <div class="section-header">
+    <p class="section-eyebrow">What I've built</p>
+    <h2 class="section-title">Projects</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="project-type type-mobile">Hackathon · Aug 2025</span>
+      <h3 class="project-title">Carbon Connect</h3>
+      <p class="project-desc">A sustainability social media app built at VUW Hackathon. Users track, share, and reduce their carbon footprint through community-driven habit tracking.</p>
+      <p class="project-methods">PostgreSQL · React Native · Expo Go</p>
+      <span class="no-link">Code not public</span>
+    </div>
+    <div class="project-card">
+      <span class="project-type type-backend">Backend · In Progress</span>
+      <h3 class="project-title">Travel Itinerary Planner</h3>
+      <p class="project-desc">An AI-powered travel planning app with a Python FastAPI backend and PostgreSQL database, generating personalised itineraries via REST API.</p>
+      <p class="project-methods">Python · FastAPI · PostgreSQL · REST API</p>
+      <a href="https://github.com/ChSuhasini" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+    <div class="project-card">
+      <span class="project-type type-cv">Computer Vision</span>
+      <h3 class="project-title">Face Recognition Attendance System</h3>
+      <p class="project-desc">A real-time facial recognition attendance tracker improving speed and accuracy over traditional manual methods.</p>
+      <p class="project-methods">Python · OpenCV · TensorFlow</p>
+      <a href="https://github.com/ChSuhasini" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+    <div class="project-card">
+      <span class="project-type type-ml">AI · Deep Learning</span>
+      <h3 class="project-title">Deepfake Detection System</h3>
+      <p class="project-desc">An ML system to detect AI-generated deepfake videos using CNN architectures, addressing real-world misinformation risks.</p>
+      <p class="project-methods">Python · TensorFlow · CNN · Inception-ResNet-v2 · VGG19</p>
+      <span class="no-link">Code not public</span>
+    </div>
+    <div class="project-card">
+      <span class="project-type type-ml">AI · Machine Learning</span>
+      <h3 class="project-title">Heart Disease Prediction</h3>
+      <p class="project-desc">A classification system predicting heart disease risk from clinical patient data using ensemble machine learning methods.</p>
+      <p class="project-methods">Python · Logistic Regression · SVM · Voting Classifier · Scikit-learn</p>
+      <span class="no-link">Code not public</span>
+    </div>
+  </div>
+</section>
+
+<!-- TECH DISCOVERIES — deep forest green -->
+<section id="finds" class="sym">
+  <div class="section-header">
+    <p class="section-eyebrow">Things that caught my eye</p>
+    <h2 class="section-title">Tech Discoveries</h2>
+  </div>
+  <p class="finds-intro">Things I randomly came across that genuinely surprised or excited me — not structured learning, just curiosity. Updated whenever I find something worth sharing.</p>
+  <div class="finds-grid">
+    <div class="find-card">
+      <div class="find-meta"><span class="find-date">Apr 16, 2025</span><span class="find-tag tag-ai">AI · Tools</span></div>
+      <p class="find-title">What is MCP (Model Context Protocol)?</p>
+      <p class="find-desc">Randomly came across MCP — a protocol by Anthropic that lets AI models like Claude connect to external tools and APIs in a standardised way. Basically lets AI "plug in" to real systems. Mind-blowing how fast AI tooling is moving.</p>
+      <p class="find-source">Source: Anthropic blog</p>
+    </div>
+    <div class="find-card">
+      <div class="find-meta"><span class="find-date">Apr 14, 2025</span><span class="find-tag tag-tools">Dev Tools</span></div>
+      <p class="find-title">GitHub Copilot can now review PRs</p>
+      <p class="find-desc">GitHub Copilot now does automated pull request reviews — spots bugs and explains reasoning. As someone just starting code reviews, this feels like a huge deal for junior devs.</p>
+      <p class="find-source">Source: GitHub blog</p>
+    </div>
+    <div class="find-card">
+      <div class="find-meta"><span class="find-date">Apr 7, 2025</span><span class="find-tag tag-ai">AI · ML</span></div>
+      <p class="find-title">Deepfake detection is an arms race</p>
+      <p class="find-desc">While building my deepfake project I found research showing detection models and generation models keep adapting to fool each other. Made me think differently about what "accuracy" means in security contexts.</p>
+      <p class="find-source">Source: arXiv paper</p>
+    </div>
+    <div class="find-card">
+      <div class="find-meta"><span class="find-date">Apr 3, 2025</span><span class="find-tag tag-devops">DevOps</span></div>
+      <p class="find-title">Docker Desktop is free again for everyone</p>
+      <p class="find-desc">After restricting free usage, Docker reversed course. Found this while setting up my FastAPI project with docker-compose — good timing since I'm just getting into containerisation.</p>
+      <p class="find-source">Source: Docker announcement</p>
+    </div>
+    <div class="find-card">
+      <div class="find-meta"><span class="find-date">Mar 28, 2025</span><span class="find-tag tag-db">Database</span></div>
+      <p class="find-title">PostgreSQL is 30 years old — and still the most loved</p>
+      <p class="find-desc">PostgreSQL turned 30 and was voted most loved database for the 5th year running in the Stack Overflow survey. Had no idea it was that old — makes me appreciate learning it properly.</p>
+      <p class="find-source">Source: Stack Overflow Developer Survey</p>
+    </div>
+    <div class="find-card">
+      <div class="find-meta"><span class="find-date">Mar 20, 2025</span><span class="find-tag tag-backend">Backend</span></div>
+      <p class="find-title">FastAPI is now more starred than Flask on GitHub</p>
+      <p class="find-desc">Discovered FastAPI overtook Flask in GitHub stars. The fact I'm learning the most in-demand Python framework right now feels perfectly timed — async support and auto OpenAPI docs are the big reasons.</p>
+      <p class="find-source">Source: Python Developer Survey</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION — soft lavender -->
+<section id="education" class="sym">
+  <div class="section-header">
+    <p class="section-eyebrow">Academic background</p>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <p class="edu-year">2024 – Expected 2026</p>
+      <h3 class="edu-degree">Master of Computer Science</h3>
+      <p class="edu-school">Victoria University of Wellington, NZ</p>
+      <p class="edu-detail">AI & Machine Learning · Database Systems · DevOps · Software Engineering</p>
+    </div>
+    <div class="edu-card">
+      <p class="edu-year">2020 – 2024</p>
+      <h3 class="edu-degree">B.Tech — Electronics & Communication Engineering</h3>
+      <p class="edu-school">BVRIT College, India</p>
+      <p class="edu-detail">Minor in Data Science · Machine Learning · Signal Processing · Data Structures & Algorithms</p>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS — dark purple -->
+<section id="certifications" class="sym">
+  <div class="section-header">
+    <p class="section-eyebrow">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon istqb">CT</div>
+      <div><p class="cert-name">ISTQB Certified Tester Foundation Level (CTFL)</p><p class="cert-org">Indian Testing Board</p></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon nptel">NP</div>
+      <div><p class="cert-name">Data Analytics with Python</p><p class="cert-org">NPTEL — IIT / Government of India</p></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon udemy">SQL</div>
+      <div><p class="cert-name">SQL — The Complete Introduction to SQL Programming</p><p class="cert-org">Udemy</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <h2 class="contact-headline">Let's work on something <em>great</em> together.</h2>
+    <p class="contact-sub">Open to graduate developer and junior software engineer roles across New Zealand.</p>
+    <div class="contact-links">
+      <a href="mailto:suhasinicher@gmail.com" class="contact-link contact-link-primary">suhasinicher@gmail.com</a>
+      <a href="https://github.com/ChSuhasini" target="_blank" class="contact-link">GitHub</a>
+      <a href="https://www.linkedin.com/in/cherukuri-suhasini-4aa854203?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="contact-link">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>Designed & built by Suhasini Cherukuri · Wellington, New Zealand · 2025</footer>
+
+</body>
+</html>
